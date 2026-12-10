@@ -350,8 +350,8 @@ Se notifican los siguientes eventos:
 | Orden **facturada** | `OrderBilled` | Se facturó el pedido generado. |
 | Orden **cancelada** | `OrderCancelled` | La orden fue cancelada. |
 | **Factura disponible** | `InvoiceFile` | Hay un comprobante electrónico en PDF disponible. |
-| Actualización de **precios** | `PriceProductUpdate` | Cambió el precio de un artículo. |
-| Actualización de **saldos de stock** | `StockProductUpdate` | Cambió el saldo de stock de un artículo (incluye saldos centralizados). |
+| Actualización de **precios** | `PriceProductUpdate` | Cambió o se eliminó el precio de un artículo. |
+| Actualización de **saldos de stock** | `StockProductUpdate` | Cambió o se eliminó el saldo de stock de un artículo (incluye saldos centralizados). |
 
 El cuerpo de la notificación se envía como JSON (`Content-Type: application/json`) con los datos de la orden o novedad notificada.
 
@@ -396,8 +396,8 @@ El cuerpo de cada notificación es un objeto JSON con tres propiedades: `Topic` 
 **Aclaración — significado de `Resource` según el tópico:**
 
 - En los tópicos de orden (`OrderObserved`, `OrderProcessed`, `OrderRejected`, `OrderBilled`, `OrderCancelled`, `InvoiceFile`), `Resource` es el identificador de la orden (`OrderID`).
-- En `PriceProductUpdate`, `Resource` es el Id del registro de precio modificado.
-- En `StockProductUpdate`, `Resource` es el Id del registro de saldo modificado.
+- En `PriceProductUpdate`, `Resource` es el Id del registro de precio modificado o eliminado. En caso de eliminación, se notifica el Id que tenía el registro, aunque este ya no estará disponible en la respuesta de [`GET /Price`](#recprice), ya que el artículo dejó de tener un precio asociado a esa lista.
+- En `StockProductUpdate`, `Resource` es el Id del registro de saldo modificado o eliminado. En caso de eliminación, se notifica el Id que tenía el registro, aunque este ya no estará disponible en la respuesta de [`GET /Stock`](#recstock), ya que el artículo dejó de tener un saldo asociado a ese depósito.
 
 <a name="lote"></a>
 
